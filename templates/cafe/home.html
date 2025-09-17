@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ana Sayfa - Marpuçzade Kafe Bar{% endblock %}
+
+{% block content %}
+<!-- Info Bar like in reference image -->
+
+
+<div class="hero-section" id="hero">
+    <div class="hero-content">
+        <h1>Marpuçzade</h1>
+        <p>KAFE BAR</p>
+        <a href="{% url 'cafe:menu' %}" class="btn btn-primary">Menü</a>
+    </div>
+</div>
+
+<!-- Gallery Section -->
+<section class="featured-products" id="home-gallery">
+    <div class="container">
+        <h2>Galeri</h2>
+        {% if gallery_images %}
+        <div class="gallery-slider">
+            <div class="gallery-track">
+                {% for img in gallery_images %}
+                <figure class="gallery-item gallery-slide">
+                    <a href="{{ img.image.url }}" target="_blank" rel="noopener">
+                        <img src="{{ img.image.url }}" alt="{{ img.title|default:'Galeri Görseli' }}">
+                    </a>
+                    {% if img.title %}<figcaption>{{ img.title }}</figcaption>{% endif %}
+                </figure>
+                {% endfor %}
+                {# duplicate for seamless loop #}
+                {% for img in gallery_images %}
+                <figure class="gallery-item gallery-slide">
+                    <a href="{{ img.image.url }}" target="_blank" rel="noopener">
+                        <img src="{{ img.image.url }}" alt="{{ img.title|default:'Galeri Görseli' }}">
+                    </a>
+                    {% if img.title %}<figcaption>{{ img.title }}</figcaption>{% endif %}
+                </figure>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <p style="text-align:center; color:#d4a574;">Galeri görselleri yakında eklenecek.</p>
+        {% endif %}
+    </div>
+    <div id="home-menu"></div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const slider = document.querySelector('.gallery-slider');
+        const track = document.querySelector('.gallery-track');
+        if (!slider || !track) return;
+
+        function updateCenter() {
+            const slides = Array.from(document.querySelectorAll('.gallery-slide'));
+            const centerX = slider.getBoundingClientRect().left + slider.clientWidth / 2;
+            let closest = null;
+            let closestDist = Number.POSITIVE_INFINITY;
+            slides.forEach(slide => {
+                const rect = slide.getBoundingClientRect();
+                const slideCenter = rect.left + rect.width / 2;
+                const dist = Math.abs(slideCenter - centerX);
+                if (dist < closestDist) {
+                    closest = slide; closestDist = dist;
+                }
+            });
+            slides.forEach(s => s.classList.remove('is-center'));
+            if (closest) closest.classList.add('is-center');
+            requestAnimationFrame(updateCenter);
+        }
+        requestAnimationFrame(updateCenter);
+    });
+</script>
+
+{% endblock %}

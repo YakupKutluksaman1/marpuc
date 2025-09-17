@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Konum - Marpuçzade Kafe Bar{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Bizi Ziyaret Edin</h1>
+        <p>Konum ve iletişim bilgilerimiz</p>
+    </div>
+</div>
+
+<section class="location-section">
+    <div class="container">
+        <div class="location-content">
+            <div class="location-info">
+                <h2>İletişim Bilgileri</h2>
+                <div class="contact-item">
+                    <h3><i class="fas fa-map-marker-alt"></i> Adres</h3>
+                    <p>Konak, 900. Sk. No:16<br>
+                        35250 Konak/İzmir</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3><i class="fas fa-phone"></i> Telefon</h3>
+                    <p><a href="tel:+905515865124" style="color: #d4a574; text-decoration: none;">+90 551 586 51 24</a>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3><i class="fas fa-envelope"></i> E-posta</h3>
+                    <p>info@marpuczadekafe.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <h3><i class="fas fa-clock"></i> Çalışma Saatleri</h3>
+                    <p>Pazartesi - Pazar<br>
+                        08:00 - 02:00</p>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div id="map"
+                    style="height: 420px; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.35);">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // İzmir Konak koordinatları (C4CM+R4 Plus Code'u yaklaşık koordinat)
+        const cafeLat = 38.42209605397999;
+        const cafeLng = 27.1328427090427;
+
+        // Haritayı oluştur
+        const map = L.map('map', { scrollWheelZoom: true, tap: true }).setView([cafeLat, cafeLng], 17);
+
+        // OpenStreetMap tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Kafe konumu için marker
+        const cafeIcon = L.divIcon({
+            className: 'custom-marker',
+            html: '<div style="background-color: #d4a574; color: #2c1810; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">☕</div>',
+            iconSize: [40, 40],
+            iconAnchor: [20, 20]
+        });
+
+        L.marker([cafeLat, cafeLng], { icon: cafeIcon })
+            .addTo(map)
+            .bindPopup(`
+            <div style="text-align: center; font-family: 'Inter', sans-serif;">
+                <h3 style="margin: 0 0 8px 0; color: #2c1810; font-size: 16px;">Marpuçzade Kafe Bar</h3>
+                <p style="margin: 0; color: #555; font-size: 14px;">Konak, 900. Sk. No:16<br>35250 Konak/İzmir</p>
+                <p style="margin: 8px 0 8px 0; color: #d4a574; font-weight: 600; font-size: 14px;">+90 551 586 51 24</p>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=${cafeLat},${cafeLng}" target="_blank" rel="noopener" style="display:inline-block; padding:6px 10px; border:1px solid #d4a574; color:#2c1810; background:#d4a574; text-decoration:none; font-weight:600; border-radius:4px;">Yol Tarifi</a>
+            </div>
+        `)
+            .openPopup();
+
+        // Yol tarifi bağlantısı popup içindedir
+    });
+</script>
+{% endblock %}

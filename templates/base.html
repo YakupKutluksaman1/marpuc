@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Marpuçzade Kafe Bar{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block extra_head %}{% endblock %}
+    <!-- SEO basics -->
+    <link rel="icon" href="{% static 'images/logo.png' %}" type="image/png">
+    <link rel="apple-touch-icon" href="{% static 'images/logo.png' %}">
+    <meta name="description"
+        content="Marpuçzade Kafe Bar – Nargile, kahve ve lezzetli atıştırmalıklar. İzmir Konak'ta keyifli ortam.">
+    <meta name="keywords"
+        content="marpuç, marpuçzade, nargile, kafe, marpuc, marpuc kafe, marpuç kafe, marpuczade, izmir konak kafe, hookah">
+    <meta property="og:title" content="Marpuçzade Kafe Bar">
+    <meta property="og:description" content="Nargile ve kahve keyfini bir arada sunan Marpuçzade – İzmir Konak">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/logo.png' %}">
+    <meta property="og:locale" content="tr_TR">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "Marpuçzade Kafe Bar",
+      "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.png' %}",
+      "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.png' %}",
+      "url": "{{ request.scheme }}://{{ request.get_host }}/",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Konak, 900. Sk. No:16",
+        "addressLocality": "Konak",
+        "addressRegion": "İzmir",
+        "postalCode": "35250",
+        "addressCountry": "TR"
+      },
+      "telephone": "+90 551 586 51 24",
+      "servesCuisine": ["Coffee", "Desserts", "Hookah"],
+      "sameAs": []
+    }
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="{% url 'cafe:home' %}" class="nav-logo-link">
+                        <img src="{% static 'images/logo.png' %}" alt="Marpuçzade Logo" class="nav-logo-img">
+                        <span class="nav-logo-text">Marpuçzade</span>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="{% url 'cafe:home' %}" class="nav-link">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'cafe:menu' %}" class="nav-link">Menü</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'cafe:location' %}" class="nav-link">İletişim</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Social Icons (like in the reference image) -->
+        <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Marpuçzade Kafe Bar. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>

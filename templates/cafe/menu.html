@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menü - Marpuçzade Kafe Bar{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Menümüz</h1>
+        <p>Özenle hazırlanmış lezzetlerimizi keşfedin</p>
+    </div>
+</div>
+
+<section class="menu-section">
+    <div class="container">
+        {% for category in categories %}
+        <div class="menu-category-row">
+
+            <!-- Kategori İçeriği -->
+            <div class="category-content-section">
+                <div class="category-header">
+                    <h2>
+                        {{ category.name }}
+                        {% if category.name_en %}
+                        <em>({{ category.name_en }})</em>
+                        {% endif %}
+                    </h2>
+                    {% if category.description %}
+                    <p class="category-desc">
+                        {{ category.description }}
+                        {% if category.description_en %}
+                        <br><em>{{ category.description_en }}</em>
+                        {% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div class="category-products">
+                    {% if category.name == 'Nargile' %}
+                    {% for sub in category.hookah_subcategories.all %}
+                    {% if sub.is_active %}
+                    <div class="hookah-category">
+                        <h5 class="hookah-category-title">
+                            {{ sub.display_name }}
+                        </h5>
+                        <div class="hookah-varieties">
+                            {% for flavor in sub.flavors.all %}
+                            {% if flavor.is_active %}
+                            <span class="hookah-variety">{{ flavor.display_name }}</span>
+                            {% endif %}
+                            {% empty %}
+                            <span class="hookah-variety">Yakında ekleniyor</span>
+                            {% endfor %}
+                        </div>
+                        <div class="hookah-price-info">
+                            <span class="hookah-single-price">{{ sub.price }}₺</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% empty %}
+                    <div class="no-products">
+                        <p>Nargile alt kategorileri yakında eklenecek</p>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <!-- Diğer kategoriler için normal düzen -->
+                    {% for product in category.product_set.all %}
+                    {% if product.is_available %}
+                    <div class="product-item-inline">
+                        <div class="product-info-inline">
+                            <h4>
+                                {{ product.name }}
+                                {% if product.name_en %}
+                                <em>({{ product.name_en }})</em>
+                                {% endif %}
+                            </h4>
+                            {% if product.description and '[' not in product.description %}
+                            <p class="product-desc">
+                                {{ product.description }}
+                                {% if product.description_en %}
+                                <br><em>{{ product.description_en }}</em>
+                                {% endif %}
+                            </p>
+                            {% endif %}
+                        </div>
+                        <span class="price-inline">{{ product.price }} ₺</span>
+                    </div>
+                    {% endif %}
+                    {% empty %}
+                    <div class="no-products">
+                        <p>Bu kategoriye yakında ürünler eklenecek</p>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-menu">
+            <div style="text-align: center; padding: 4rem;">
+                <i class="fas fa-utensils" style="font-size: 3rem; color: #d4a574; margin-bottom: 1.5rem;"></i>
+                <h3 style="color: #f4f1e8; margin-bottom: 1rem;">Menümüz Hazırlanıyor</h3>
+                <p style="color: #d4a574;">Lezzetli ürünlerimiz yakında burada olacak!</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

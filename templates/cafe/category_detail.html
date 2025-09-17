@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} - Marpuçzade Kafe Bar{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="{% url 'cafe:menu' %}"><i class="fas fa-arrow-left"></i> Menüye Dön</a>
+        </div>
+        <h1>
+            {{ category.name }}
+            {% if category.name_en %}
+            <em>({{ category.name_en }})</em>
+            {% endif %}
+        </h1>
+        {% if category.description %}
+        <p>
+            {{ category.description }}
+            {% if category.description_en %}
+            <br><em>{{ category.description_en }}</em>
+            {% endif %}
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+<section class="category-detail-section">
+    <div class="container">
+        {% if products %}
+        <div class="products-list">
+            {% for product in products %}
+            <div class="product-item">
+                {% if product.image %}
+                <div class="product-image">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                </div>
+                {% endif %}
+
+                <div class="product-details">
+                    <div class="product-header">
+                        <h3>
+                            {{ product.name }}
+                            {% if product.name_en %}
+                            <em>({{ product.name_en }})</em>
+                            {% endif %}
+                        </h3>
+                        <span class="price">{{ product.price }} ₺</span>
+                    </div>
+                    {% if product.description %}
+                    <p class="description">
+                        {{ product.description }}
+                        {% if product.description_en %}
+                        <br><em>{{ product.description_en }}</em>
+                        {% endif %}
+                    </p>
+                    {% endif %}
+                    {% if product.is_featured %}
+                    <span class="featured-badge">
+                        <i class="fas fa-star"></i> Öne Çıkan
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-category-detail">
+            <i class="fas fa-coffee" style="font-size: 4rem; color: #d4a574; margin-bottom: 2rem;"></i>
+            <h3>Bu Kategoride Henüz Ürün Yok</h3>
+            <p>{{ category.name }} kategorisine yakında ürünler eklenecek!</p>
+            <a href="{% url 'cafe:menu' %}" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i> Menüye Dön
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
